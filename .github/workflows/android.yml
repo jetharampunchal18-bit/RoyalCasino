@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-
+working-directory: RoyalCasino_Mobile।
     runs-on: ubuntu-latest
 
     steps:
