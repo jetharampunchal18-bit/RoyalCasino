@@ -8,9 +8,9 @@ on:
 
 jobs:
   build:
-working-directory: RoyalCasino_Mobile।
-    runs-on: ubuntu-latest
+    runs-on:   ubuntu-latest
 
+        working-directory: RoyalCasino_Mobile।
     steps:
     - uses: actions/checkout@v4
     - name: set up JDK 11
