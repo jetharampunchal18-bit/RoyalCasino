@@ -1,28 +1,37 @@
-name: Android CI
+
+name: Royal Casino Android Build
 
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on:   ubuntu-latest
-        defaults k
-      run 
-   working-directory: RoyalCasino_Mobile।
-        -      
-    steps:
-    - uses: actions/checkout@v4
-    - name: set up JDK 11
-      uses: actions/setup-java@v4
-      with:
-        java-version: '11'
-        distribution: 'temurin'
-        cache: gradle
+    runs-on: ubuntu-latest
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Build with Gradle
-      run: ./gradlew build
+    defaults:
+      run:
+        working-directory: ./RoyalCasino_Mobile
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoyalCasino-APK
+          path: RoyalCasino_Mobile/**/build/outputs/apk/debug/*.apk
+          
