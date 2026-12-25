@@ -9,7 +9,7 @@ on:
 jobs:
   build:
     runs-on:   ubuntu-latest
-        defaults 
+        defaults k
       run 
    working-directory: RoyalCasino_Mobile।
         -      
