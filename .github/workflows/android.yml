@@ -1,37 +1,159 @@
 
-name: Royal Casino Android Build
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Casino</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#100d1c;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:25px 18px;
+  background:linear-gradient(135deg,#38205c,#151020);
+  border-bottom:2px solid #d5a936;
+}
+h1{color:#f4c542;margin:0 0 8px}
+.wallet{
+  margin-top:18px;
+  padding:15px;
+  background:#292039;
+  border-radius:12px;
+  color:#f4c542;
+  font-size:20px;
+}
+main{padding:18px}
+button{
+  border:0;
+  border-radius:10px;
+  padding:14px;
+  background:#f4c542;
+  color:#20162c;
+  font-size:16px;
+  font-weight:bold;
+  width:100%;
+  margin-top:12px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:20px;
+}
+.game{
+  background:#292039;
+  border:1px solid #59456d;
+  border-radius:14px;
+  padding:20px 8px;
+  text-align:center;
+}
+.emoji{font-size:32px}
+.game b{display:block;margin-top:8px}
+.notice{
+  color:#c8bfd5;
+  font-size:13px;
+  line-height:1.5;
+}
+#message{
+  color:#f4c542;
+  text-align:center;
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+<header>
+  <h1>👑 Royal Casino</h1>
+  <div>Play • Enjoy • Have Fun</div>
+  <div class="wallet">
+    🪙 Coins: <span id="coins">0</span>
+  </div>
+</header>
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+<main>
+  <p class="notice">
+    यह केवल मनोरंजन का डेमो है।
+    यहाँ कॉइन्स की कोई असली पैसे की कीमत नहीं है।
+    कोई जमा, निकासी या नकद इनाम नहीं।
+  </p>
 
-    defaults:
-      run:
-        working-directory: ./RoyalCasino_Mobile
+  <button onclick="claimCoins()">
+    🎁 Free 10,000 Coins
+  </button>
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+  <h2>🎮 Select Your Game</h2>
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+  <div class="grid">
+    <div class="game">
+      <div class="emoji">🎰</div>
+      <b>Slots</b>
+      <button onclick="selectGame('Slots')">Play</button>
+    </div>
 
-      - name: Build APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+    <div class="game">
+      <div class="emoji">🎡</div>
+      <b>Lucky Wheel</b>
+      <button onclick="selectGame('Lucky Wheel')">Play</button>
+    </div>
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: RoyalCasino-APK
-          path: RoyalCasino_Mobile/**/build/outputs/apk/debug/*.apk
-          
+    <div class="game">
+      <div class="emoji">🎲</div>
+      <b>Roulette</b>
+      <button onclick="selectGame('Roulette')">Play</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🃏</div>
+      <b>Blackjack</b>
+      <button onclick="selectGame('Blackjack')">Play</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">♠️</div>
+      <b>Poker</b>
+      <button onclick="selectGame('Poker')">Play</button>
+    </div>
+
+    <div class="game">
+      <div class="emoji">🂡</div>
+      <b>Teen Patti</b>
+      <button onclick="selectGame('Teen Patti')">Play</button>
+    </div>
+  </div>
+
+  <div id="message">Welcome to Royal Casino!</div>
+</main>
+
+<script>
+let coins = 0;
+let claimed = false;
+
+function claimCoins(){
+  if(claimed){
+    document.getElementById("message").innerText =
+      "आप 10,000 Coins पहले ही ले चुके हैं!";
+    return;
+  }
+
+  coins += 10000;
+  claimed = true;
+
+  document.getElementById("coins").innerText = coins;
+  document.getElementById("message").innerText =
+    "🎉 आपको 10,000 Free Coins मिल गए!";
+}
+
+function selectGame(name){
+  document.getElementById("message").innerText =
+    name + " चुना गया। गेम अगली स्टेज में जोड़ा जाएगा।";
+}
+</script>
+
+</body>
+</html>
