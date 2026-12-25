@@ -9,9 +9,9 @@ on:
 jobs:
   build:
     runs-on:   ubuntu-latest
-        defaults  
-             run
-      working-directory: RoyalCasino_Mobile।
+        defaults 
+      run 
+   working-directory: RoyalCasino_Mobile।
         -      
     steps:
     - uses: actions/checkout@v4
